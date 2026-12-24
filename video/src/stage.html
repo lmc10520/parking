@@ -55,7 +55,9 @@ body{width:1920px;height:1080px;overflow:hidden;background:#fff;font-family:'Bar
 #ask{position:absolute;left:0;right:0;top:372px;text-align:center;color:#fff;text-shadow:0 8px 60px #000,0 0 26px rgba(0,0,0,.8);font:900 250px/1.2 'Noto Sans TC'}
 #ask span{display:inline-block;transform-origin:50% 80%}
 #white{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#fff}
-#vi{position:absolute;left:260px;top:346px;width:1400px;height:388px}#vi svg{width:100%;height:100%;overflow:visible}
+#eic{position:absolute;left:230px;top:236px;width:140px;height:140px;border-radius:32px;overflow:hidden}#eic img{width:100%;display:block}
+#et{position:absolute;left:230px;top:404px}#et div{overflow:hidden}#et span{display:inline-block;font:900 128px/1.2 'Barlow Semi Condensed','Noto Sans TC'}#et .u{font:600 52px/1.7 'Barlow Semi Condensed';color:var(--red)}
+#eqr{position:absolute;left:1130px;top:250px;width:580px;height:580px}
 </style></head><body>
 <canvas id="gl" width="1920" height="1080"></canvas>
 <div class="layer"><div id="ask"><span>車</span><span>停</span><span>哪</span><span style="color:#ff6263">？</span></div>
@@ -72,5 +74,5 @@ body{width:1920px;height:1080px;overflow:hidden;background:#fff;font-family:'Bar
   <div class="scr" id="hs"></div>
   <div id="taps"></div><div id="home"></div></div></div></div>
 <div class="layer"><div id="sign"><div class="n"></div><div class="w"></div></div></div>
-<div class="layer" id="end"><div id="white"></div><div id="vi"></div></div>
+<div class="layer" id="end" style="display:none"><div id="white"></div><div id="eic"><img src="/lib/icon.png"></div><div id="et"><div><span>B2 停車場</span></div><div><span>尋車輔助</span></div><div><span class="u">lmc10520.github.io/parking</span></div></div><canvas id="eqr" width="580" height="580"></canvas></div>
 <script type="module" src="stage.js"></script></body></html>

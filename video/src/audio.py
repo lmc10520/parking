@@ -55,17 +55,17 @@ def lvl(t):
   if t<28.5:return(1 if not 26<=t<27.5 else 2,1,1)
   if t<36.5:return(2,1,1.4)
   if t<42:return(0.5,.7,.5)
-  if t<50:return(1,1,1)
-  if t<54.5:return(2,1,1.4)
+  if t<49.5:return(1,1,1)
+  if t<57.5:return(2,1,1.4)
   return(0,0,0)
 for bar in range(2,28):
   t0=bar*2-0;b,ch=CH[(bar-2)%4]
-  if t0>=54:break
+  if t0>=57:break
   # 和弦墊
-  d=2.0;e=np.minimum(1,tt(d)/.03)*np.minimum(1,(d-tt(d))/.05)
+  d=1.5 if t0==56 else 2.0;e=np.minimum(1,tt(d)/.03)*np.minimum(1,(d-tt(d))/.05)
   cut=1500 if t0<28 or 36<=t0<42 else 3000
   for i,m in enumerate(ch):mput(t0,lp(saw(f(m),d,seed=m+i),cut)*e,.075,(-1)**i*.7)
-for i in range(int(4/.125),int(54.5/.125)):
+for i in range(int(4/.125),int(57.5/.125)):
   t=i*.125;dr,ba,ar=lvl(t);bt=i%4;beat=(i//4);bar=int(t//2);b,ch=CH[(bar-2)%4]
   if dr>=1 and bt==0:put(t,K,.62);dk(t)
   if dr==.5 and i%16 in(0,10):put(t,K,.5);dk(t)
@@ -82,7 +82,7 @@ mel=[(0,72),(.75,76),(1.5,79),(2,77),(2.75,74),(3.5,71),(4,76),(4.75,79),(5.5,81
 for s in(28,50):
   for a,m in mel:
     t=s+a
-    if t<(36 if s==28 else 54):put(t,lp(saw(f(m),.42,.004,3,m),3800)*env(int(.42*SR),.005,.2),.13,0,.45)
+    if t<(36 if s==28 else 57.25):put(t,lp(saw(f(m),.42,.004,3,m),3800)*env(int(.42*SR),.005,.2),.13,0,.45)
 # ─── 音效 ───
 t=tt(3.2);put(0,(np.sin(2*np.pi*55*t)+.5*np.sin(2*np.pi*82.6*t))*np.minimum(1,t/.6)*np.minimum(1,(3.2-t)/.15),.16);put(0,lp(rng.standard_normal(len(t)),240)*np.minimum(1,t/.8),.10)
 for k in(.5,.625,.75,.875):put(k,K,.42 if k<.8 else .62,0,.6)
@@ -92,12 +92,12 @@ for k,g in((3,.5),(3.2,.6),(3.42,.8)):put(k,lp(rng.standard_normal(int(.12*SR)),
 put(3.42,whoosh(.62),.32,0,.2);put(2.0,whoosh(1.0),.12)
 SC=[60,62,64,67,69,72,74,76,79,81,84,86,88,91,93,96,98]
 for i in range(17):put(4.0+i*.075,bell(SC[i],.25),.075,i/8-1,.5)      # 17 個路口
-for k in(5.95,9.0,27.7,36.2,41.9,46.5,49.6):put(k,whoosh(.55),.17,0,.2)
+for k in(5.95,9.0,27.7,36.2,41.9,46.5,49.2,53.5):put(k,whoosh(.55),.17,0,.2)
 for i in range(26):put(6.2+i*.045+rng.random()*.03,tick(),.05+.05*(i/26),rng.random()*1.6-.8,.2)  # QR 組成
 put(8.5,bell(84,.3),.14,0,.4);put(8.6,bell(91,.4),.14,0,.4)
-taps=[9,10,11,12.5,13,13.5,14,14.5,16.5,17,17.5,18,20.5,21,21.5,22,22.5,23.25,24.75,25.75,37.5,42.5,44.25,44.5,45,45.5,46.5,47.25,47.5,47.75,48.25,50.5]
+taps=[9,10,11,12.5,13,13.5,14,14.5,16.5,17,17.5,18,20.5,21,21.5,22,22.5,23.25,24.75,25.75,37.5,42.5,44.25,44.5,45,45.5,46.5,47.75,48.25,48.5,48.75,49.25,51.25,54]
 for k in taps:put(k,tick(),.26,-.2,.12)
-for k,m in((13,72),(13.5,76),(14,79),(17,72),(17.5,79),(21,72),(21.5,79),(22,72),(44.5,74),(45,79),(47.25,71),(47.5,74),(47.75,79)):put(k,pluck(m+12,.12),.13,.35,.3)
+for k,m in((13,72),(13.5,76),(14,79),(17,72),(17.5,79),(21,72),(21.5,79),(22,72),(44.5,74),(45,79),(48.25,71),(48.5,74),(48.75,79)):put(k,pluck(m+12,.12),.13,.35,.3)
 for k in(10.6,):put(k,K,.35);put(k,bell(76,.4),.12,0,.4)
 def ding(k):put(k,bell(84,.5),.13,.3,.6);put(k+.09,bell(88,.6),.13,.3,.6);put(k+.18,bell(91,.8),.12,.3,.6)
 for k in(15.05,18.35,22.85,25.95,45.6,46.9,35.0):ding(k)
@@ -107,16 +107,18 @@ for k,m in((30.2,79),(32.0,83),(34.1,88)):put(k,bell(m,.6),.16,0,.7);put(k-.25,w
 for a,b in((37.9,1.2),(39.3,1.4),(40.8,.9)):
   put(a,whoosh(b,True,200,1500),.16,0,.2)
   for i in range(int(b/.075)):put(a+i*.075,tick(),.07,i/9-1 if i<18 else 1)
-for k,m in((48.55,76),(48.8,79),(49.2,83)):put(k,bell(m,.4),.13,0,.6)
+put(49.95,bell(76,.4),.13,-.3,.6);put(51.3,whoosh(.75,True,250,3500),.24,0,.3)
+for i in range(6):put(51.35+i*.1,bell(SC[4+i],.2),.09,0,.5)   # 電梯上升
+put(52.0,bell(88,.9),.17,0,.7);put(52.12,bell(84,1.1),.15,0,.7);ding(53.1)
 for i in range(60):
-  k=51.45+1.65*(i/60)+rng.random()*.05;x=tt(.09);put(k,np.sin(2*np.pi*(95+60*rng.random())*x)*np.exp(-x/.022)+.25*lp(rng.standard_normal(len(x)),3000)*np.exp(-x/.008),.11,i/30-1,.15)
-put(53.9,whoosh(1.2),.34,0,.3)
+  k=54.95+1.65*(i/60)+rng.random()*.05;x=tt(.09);put(k,np.sin(2*np.pi*(95+60*rng.random())*x)*np.exp(-x/.022)+.25*lp(rng.standard_normal(len(x)),3000)*np.exp(-x/.008),.11,i/30-1,.15)
+put(56.55,whoosh(1.1),.34,0,.3)
 # 片尾
 for j,m in enumerate([41,53,60,64,67,72,76]):
-  d=4.6;x=lp(saw(f(m),d,.005,5,m),1900);e=np.minimum(1,tt(d)/.02)*np.exp(-tt(d)/1.7)*np.minimum(1,(d-tt(d))/.6);put(55.0,x*e,.10,(-1)**j*.5,.7)
-put(55,K,.7,0,.5)
-for i,m in enumerate([72,76,79,84,88,91]):put(55.3+i*.2,bell(m,.9),.09,(-1)**i*.5,.8)
-put(57.5,bell(84,1.6),.12,0,.9);put(57.5,bell(72,1.6),.10,0,.9)
+  d=2.5;x=lp(saw(f(m),d,.005,5,m),1900);e=np.minimum(1,tt(d)/.02)*np.exp(-tt(d)/1.7)*np.minimum(1,(d-tt(d))/.6);put(57.5,x*e,.10,(-1)**j*.5,.7)
+put(57.5,K,.7,0,.5)
+for i,m in enumerate([72,76,79,84,88,91]):put(57.6+i*.12,bell(m,.6),.09,(-1)**i*.5,.8)
+
 # 殘響
 n=int(1.9*SR);ir=rng.standard_normal((2,n))*np.exp(-np.arange(n)/SR/.42);M=2**int(np.ceil(np.log2(len(L)+n)))
 out=[]

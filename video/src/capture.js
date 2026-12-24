@@ -8,10 +8,12 @@ const world=JSON.parse(fs.readFileSync(__dirname+'/work/world.json'));
 let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
 const L='ABCDEFGHJKLMNPQRSTUVWXYZ';const occ=[];
 for(const [n] of world.bays){ if(['66','393','369','25'].includes(n))continue; if(rnd()<.68){let p;do{p=[0,0,0].map(()=>L[Math.floor(rnd()*24)]).join('')+'-'+String(Math.floor(rnd()*9000)+1000)}while(p.includes('25'));occ.push([n,p,'B2F'])}}
-occ.push(['66','ABC-2588','B2F'],['393','XYZ-1255','B2F'],['369','DEF-3690','B2F']);
+occ.push(['66','KLM-6601','B2F'],['393','XYZ-1255','B2F'],['369','DEF-3690','B2F']);
 fs.writeFileSync(__dirname+'/work/occ.json',JSON.stringify(occ.map(o=>o[0])));
+const occ1=[];for(let n=1;n<=221;n++){if(n===36)occ1.push([n,'ABC-2588']);else if(rnd()<.6){let q=String(Math.floor(rnd()*9000)+1000);if(q.includes('25'))q='7741';occ1.push([n,'TWA-'+q])}}
+fs.writeFileSync(__dirname+'/work/occ1.json',JSON.stringify(occ1.map(o=>String(o[0]))));
 const DIS=new Set([55,56,57,59,60,61,91,92,93,95,96,232,271,272,273,274,479,480]),PAR=new Set([230,231,259,260,275,276,180,181,460,461,478]),EVS=new Set([97,99,100,101,102,103,104,105,106,107,108,109,110,111,112]);
-const api={data:occ.map(([n,p,f])=>({Floor:f,ParkingNumber:f+'-'+n.padStart(3,'0'),LicensePlate:p,Type:DIS.has(+n)?'身障車格':PAR.has(+n)?'親子車格':EVS.has(+n)?'電動車格':'一般車格'})).concat(Array.from({length:90},(_,i)=>({Floor:'B1F',ParkingNumber:'B1F-'+String(i+1).padStart(3,'0'),LicensePlate:'TWA-'+(3300+i*7+(String(3300+i*7).includes('25')?1:0)),Type:'一般車格'})))};
+const api={data:occ.map(([n,p,f])=>({Floor:f,ParkingNumber:f+'-'+n.padStart(3,'0'),LicensePlate:p,Type:DIS.has(+n)?'身障車格':PAR.has(+n)?'親子車格':EVS.has(+n)?'電動車格':'一般車格'})).concat(occ1.map(([n,p])=>({Floor:'B1F',ParkingNumber:'B1F-'+String(n).padStart(3,'0'),LicensePlate:p,Type:'一般車格'})))};
 const mime={'.html':'text/html','.svg':'image/svg+xml','.json':'application/json','.geojson':'application/json','.png':'image/png','.css':'text/css','.js':'text/javascript'};
 const fcss=[400,700].map(w=>fs.readFileSync(NT+w+'.css','utf8').replace(/url\(\.\/files/g,'url(https://app.local/__f')).join('\n')+`\n*{font-family:Arimo,'Liberation Sans','Noto Sans TC','Noto Color Emoji',sans-serif!important}`;
 (async()=>{
@@ -60,12 +62,12 @@ const fcss=[400,700].map(w=>fs.readFileSync(NT+w+'.css','utf8').replace(/url\(\.
   compass:[36.5,42.5,async a=>{await pre(a,()=>{applyPoint('B2','393',layerPos(findFeature('B2','393')),'to');applyPoint('B2','戲劇院B2票口',layerPos(findFeature('B2','戲劇院B2票口')),'from')});
     await a.p.evaluate(()=>{document.getElementById('map').style.transition='scale .35s ease-in-out'});
     return[tap(a,37.5,'#compassBtn')]}],
-  plate:[42,50.5,async a=>{const fr=()=>a.p.frames().find(f=>f.url().includes('instant'));const o=(x={})=>({get frame(){return fr()},...x});
+  plate:[42,54,async a=>{const fr=()=>a.p.frames().find(f=>f.url().includes('instant'));const o=(x={})=>({get frame(){return fr()},...x});
     const scroll=(t,to,d)=>[t,async()=>{const from=await fr().evaluate(()=>scrollY);const r=[];for(let i=1;i<=d*FPS;i++){const u=i/(d*FPS),e=1-Math.pow(1-u,3);r.push([t+i/FPS,()=>fr().evaluate(y=>scrollTo(0,y),from+(to-from)*e)])}return r}];
     const type=(t,v)=>[t,()=>fr().evaluate(v=>{document.getElementById('plateInput').value=v},v)];
-    return[tap(a,42.5,'#openInstant',{after:async()=>{await a.p.waitForTimeout(700)}}),scroll(43.4,900,.7),tap(a,44.25,'#plateInput',o()),type(44.5,'2'),type(45,'25'),tap(a,45.5,'#search-btn',o()),scroll(45.75,900,.4),tap(a,46.5,'.guide-btn >> nth=0',o({after:async()=>{await a.p.waitForTimeout(300)}})),key(a,47.25,'D'),key(a,47.5,'2'),key(a,47.75,'0'),key(a,48.25,'設為起點')]}],
-  occ:[50,55.5,async a=>{await pre(a,()=>map.setView([22.62285,120.342325],17.72,{animate:false}));
-    return[tap(a,50.5,'#occupancyBtn'),[51.1,async()=>{open();for(let i=0;i<200&&await a.p.evaluate(()=>document.getElementById('occupancyBtn').innerHTML!=='🚥');i++)await a.p.waitForTimeout(25)}]]}]
+    return[tap(a,42.5,'#openInstant',{after:async()=>{await a.p.waitForTimeout(700)}}),scroll(43.4,900,.7),tap(a,44.25,'#plateInput',o()),type(44.5,'2'),type(45,'25'),tap(a,45.5,'#search-btn',o()),scroll(45.75,900,.4),tap(a,46.5,'.result-row:has-text("ABC-2588") .guide-btn',o({after:async()=>{await a.p.waitForTimeout(300)}})),tap(a,47.75,'#floorBadge'),key(a,48.25,'D'),key(a,48.5,'2'),key(a,48.75,'0'),key(a,49.25,'設為起點'),tap(a,51.25,'.route-next')]}],
+  occ:[53.5,58,async a=>{await pre(a,()=>map.setView([22.62285,120.342325],17.72,{animate:false}));
+    return[tap(a,54,'#occupancyBtn'),[54.5,async()=>{open();for(let i=0;i<200&&await a.p.evaluate(()=>document.getElementById('occupancyBtn').innerHTML!=='🚥');i++)await a.p.waitForTimeout(25)}]]}]
  };
  // 羅盤方位（與片頭手機旋轉同一函式）
  const ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*x*(x*(x*6-15)+10)};
