@@ -1,0 +1,5 @@
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path');const LF=__dirname+'/dl/x_leaflet-1.9.4.tgz/package/dist/';
+(async()=>{const b=await chromium.launch(),c=await b.newContext({serviceWorkers:'block'}),p=await c.newPage();await c.route('**/*',r=>{const u=new URL(r.request().url());if(u.host==='app.local'){const f='/home/user/parking'+u.pathname;return r.fulfill({path:f})}if(u.host==='unpkg.com')return r.fulfill({path:LF+path.basename(u.pathname)});return r.abort()});
+await p.goto('https://app.local/index.html');await p.evaluate(()=>dataReady);
+const o=await p.evaluate(()=>{const o={};for(const s of['D20','C20','D22'])for(const e of['36','52','25','45','113']){clearInput(true);applyPoint('B1',e,layerPos(findFeature('B1',e)),'to');applyPoint('B2',s,layerPos(findFeature('B2',s)),'from');o[s+'>'+e]={via:routeLegs[0].via.short,legs:routeLegs.map(l=>l.line.getLatLngs().map(q=>[q.lng,q.lat]))}}return o});
+for(const k in o)console.log(k,o[k].via,o[k].legs.map(l=>l.length));fs.writeFileSync('work/xroute.json',JSON.stringify(o['D20>36']));await b.close()})()

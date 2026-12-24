@@ -1,3 +1,7 @@
+[![60 秒介紹影片預覽：搜尋車格、導航、車號尋車與跨樓層指引](video/parking-app-intro-preview.gif)](https://lmc10520.github.io/parking/video/parking-app-intro-60s.mp4)
+
+**[▶ 觀看 60 秒介紹影片（有聲）](https://lmc10520.github.io/parking/video/parking-app-intro-60s.mp4)**　｜　**[開啟 Web App](https://lmc10520.github.io/parking/)**
+
 *** 初版程式碼透過 Google AI Studio Gemini 3 生成 ***
 
 **Web App 前端與使用者介面 (UI/UX)**
